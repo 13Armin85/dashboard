@@ -1,0 +1,458 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-purple: #8c66d3;
+    --light-gray-bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-primary: #343a40;
+    --text-secondary: #6c757d;
+    --border-color: #dee2e6;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --badge-bg: #e9ecef;
+    --badge-text: #495057;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: var(--light-gray-bg);
+    color: var(--text-primary);
+    direction: rtl;
+    line-height: 1.6;
+}
+
+/* --- Main Layout --- */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 2fr 3fr; /* Sidebar | Main Content */
+    gap: 24px;
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- General Card Styles --- */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 6px;
+    padding: 24px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    margin-bottom: 24px; /* For responsive stacking */
+}
+.card:last-child {
+    margin-bottom: 0;
+}
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+/* --- Main Content Area (Right) --- */
+
+/* Quick Access Section */
+.quick-access .access-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+section.card.popular-topics{
+    height: 252px;
+}
+.access-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 120px;
+    cursor: pointer;
+}
+.access-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.access-item:hover img {
+    transform: scale(1.05);
+}
+.access-item span {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background: rgba(184, 184, 184, 0.486) ;
+    color: rgb(0, 0, 0);
+    padding: 20px 10px 10px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Popular Topics Section */
+.popular-topics .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.topic-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.topic-item:hover {
+    background-color: #f8f0ff;
+    border-color: var(--primary-purple);
+    color: var(--primary-purple);
+}
+.topic-item i {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    color: var(--primary-purple);
+}
+.topic-item span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Interests Section */
+.interests .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    color: #b0b0b0;
+}
+.empty-state .empty-icon-wrapper {
+    position: relative;
+    margin-bottom: 15px;
+}
+.empty-state .fa-table-list {
+    font-size: 4rem;
+    color: #e0e0e0;
+}
+.empty-state .cancel-icon {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    font-size: 1.5rem;
+    color: #ff6b6b;
+    background-color: var(--card-bg);
+    border-radius: 50%;
+}
+.empty-state p {
+    font-size: 0.9rem;
+}
+
+
+/* --- Sidebar (Left) --- */
+
+/* Active Cases Section */
+.active-cases .cases-list {
+    list-style: none;
+}
+.active-cases .cases-list li {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f2f2f2;
+    font-size: 0.95rem;
+}
+.active-cases .cases-list li:last-child {
+    border-bottom: none;
+}
+.active-cases .cases-list i {
+    font-size: 1rem;
+    margin-left: 12px; /* RTL equivalent of margin-right */
+    color: var(--text-secondary);
+    width: 20px;
+    text-align: center;
+}
+.active-cases .cases-list .badge {
+    margin-right: auto; /* Pushes badge to the far left in RTL */
+    background-color: #CFD1EC;
+    color: var(--badge-text);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+section.card.quick-access{
+    width: 924px;
+    height: 273px;
+}
+/* Recommended Section */
+.recommended .recommended-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.rec-item {
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+.rec-item .rec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+.rec-header i {
+    cursor: pointer;
+}
+.rec-item h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+.rec-item p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    flex-grow: 1; /* Makes cards have equal height if needed */
+    margin-bottom: 16px;
+}
+.rec-item a {
+    color: var(--primary-purple);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+.rec-item a:hover {
+    color: #6a4f9e;
+}
+
+/* --- Basic Setup --- */
+body {
+    direction: rtl;
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: #f8f9fa; /* A light grey background like the previous example */
+    color: #333;
+}
+
+.container {
+
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* --- Recommended Section --- */
+.recommended-section {
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.articles-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Creates a 3-column grid */
+    border: 1px solid #cce5ff; /* The light blue border around all cards */
+    border-radius: 8px;
+    overflow: hidden; /* Ensures child borders don't poke out */
+}
+
+/* --- Individual Article Card --- */
+.article-card {
+    display: flex;
+    flex-direction: column; /* Stacks header, content, and footer vertically */
+    padding: 20px;
+    background-color: #fff;
+    /* Dotted separator for cards, but not the last one */
+    border-left: 1px dotted #d0d0d0; 
+}
+
+/* Removes the separator from the last card (which is visually the leftmost in RTL) */
+.article-card:last-of-type {
+    border-left: none;
+}
+
+.article-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.favorite-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #aaa;
+    font-size: 1.2rem;
+    transition: color 0.2s ease;
+}
+
+.favorite-btn:hover {
+    color: #e74c3c; 
+}
+
+.article-content {
+    flex-grow: 1; 
+}
+
+.article-title {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.article-title a {
+    color: #4a7cfd;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.article-title a:hover {
+    text-decoration: underline;
+}
+
+.article-description {
+    font-size: 0.9rem;
+    color: #6c757d;
+    line-height: 1.7;
+}
+
+.article-footer {
+        background-color: #f5f5f5;   
+    text-align: center; 
+    padding: 12px 20px; 
+    margin: 20px -20px -20px -20px;    
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.details-link {
+    color: gray; 
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400; 
+    transition: color 0.2s ease;
+}
+
+.details-link:hover {
+    color: #333;
+}
+
+.active-cases .cases-list {
+    list-style: none;
+}
+.active-cases .cases-list li {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f2f2f2;
+    font-size: 0.95rem;
+}
+.active-cases .cases-list li:last-child {
+    border-bottom: none;
+}
+
+
+.active-cases .cases-list li::after {
+    content: '\f053'; 
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 0.8em;
+    color: #888; 
+    margin-right: 10px; 
+}
+
+.active-cases .cases-list i {
+    font-size: 1rem;
+    margin-left: 12px;
+    color: var(--text-secondary);
+    width: 20px;
+    text-align: center;
+}
+section.recommended-section{
+    width: 924px;
+    height: 307px;
+}
+
+.active-cases .cases-list .badge {
+    margin-right: auto; 
+    background-color: #CFD1EC;
+    color: var(--badge-text);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+
+
+
+@media (max-width: 768px) {
+    .articles-container {
+        grid-template-columns: 1fr; 
+    }
+    
+    .article-card {
+        border-left: none;
+        border-bottom: 1px dotted #d0d0d0; 
+    }
+    
+    .article-card:last-of-type {
+        border-bottom: none;
+    }
+}
+/* --- Responsive Design --- */
+@media (max-width: 1200px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .quick-access .access-grid,
+    .popular-topics .topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-container {
+        padding: 16px;
+    }
+    .card {
+        padding: 16px;
+    }
+    .quick-access .access-grid {
+        grid-template-columns: 1fr;
+    }
+     .popular-topics .topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .topic-item {
+        padding: 15px;
+    }
+}
